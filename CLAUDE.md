@@ -7,8 +7,18 @@ turneringer sammen med Idrettslaget Gøy Haugesund, og planer om en aktivitets- 
 ## Publisering
 
 - Statisk side, GitHub Pages fra `main`, domene i `CNAME` (`www.dropsenvel.no`).
-- **All endring går via pull request.** Jarle godkjenner med «Merge». Aldri push direkte til `main`.
+- **All endring går via pull request.** Aldri push direkte til `main`.
 - Før PR: kjør `node _verktoy/sjekk.js`. Samme kontroll kjører automatisk på PR-en og må være grønn.
+
+### Godkjenning – samme arbeidsflyt som TLLfluenseren
+
+1. Lag endringen på en egen gren og åpne en PR.
+2. Ta **skjermbilder** av det som er endret (mobil 360 px og PC 1440 px, bare de berørte delene)
+   og send dem til Jarle i chatten med en **kort forklaring på norsk**: hva er endret, og hvorfor.
+3. **Vent på tydelig godkjenning fra Jarle i chatten** («godkjent», «ja, publiser» e.l.).
+   Godkjenning gjelder bare den PR-en som ble vist. Ved ønske om endringer: rett, nye skjermbilder, spør igjen.
+4. Når det er godkjent og kontrollen er grønn: Claude merger PR-en (squash) via GitHub-API-et og bekrefter
+   at siden er publisert. Jarle trenger ikke gjøre noe i GitHub.
 - Mapper som starter med `_` (f.eks. `_verktoy`) publiseres ikke av GitHub Pages.
 
 ## Filstruktur
