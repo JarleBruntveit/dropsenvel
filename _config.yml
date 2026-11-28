@@ -1,0 +1,5 @@
+# GitHub Pages: ikke publiser interne filer
+exclude:
+  - CLAUDE.md
+  - README.md
+  - data
