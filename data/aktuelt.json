@@ -1,0 +1,20 @@
+{
+  "_info": "Saker som vises under «Aktuelt» på forsiden. Nyeste først. Felter: dato (ÅÅÅÅ-MM-DD), tittel, tekst, lenke (valgfri), lenketekst (valgfri). Kjør «node _verktoy/bygg-aktuelt.js» etter endring.",
+  "maks": 3,
+  "saker": [
+    {
+      "dato": "2026-11-28",
+      "tittel": "Skisser til parken er på vei",
+      "tekst": "Vi jobber med skisser til aktivitets- og mobilitetsparken. De legges ut her når de er klare.",
+      "lenke": "#planene",
+      "lenketekst": "Les om planene"
+    },
+    {
+      "dato": "2026-10-03",
+      "tittel": "Åpen petanque hver søndag kl. 13",
+      "tekst": "Kom innom Dropsen ved Grenseplassen. Gratis og ingen påmelding. Ta med kuler hvis du har.",
+      "lenke": "https://www.facebook.com/profile.php?id=61560950702113",
+      "lenketekst": "Se arrangementet på Facebook"
+    }
+  ]
+}
