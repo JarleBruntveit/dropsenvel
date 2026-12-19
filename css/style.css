@@ -152,6 +152,8 @@ p { margin: 0 0 var(--s2); }
 .arrangement__tekst { flex: 1 1 320px; min-width: 0; }
 .arrangement__tekst h2 { margin: .1rem 0 .5rem; color: var(--gronn-mork); }
 .arrangement__tekst > p { max-width: 60ch; }
+.hero__lenke { color: inherit; font-weight: 700; }
+.hero__lenke:hover { color: var(--gul); }
 .arrangement__lenke { margin: var(--s2) 0 0; font-weight: 600; }
 @media (min-width: 48rem) { .arrangement__plakat { width: 220px; } }
 
