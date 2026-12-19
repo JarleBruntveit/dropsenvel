@@ -144,6 +144,17 @@ p { margin: 0 0 var(--s2); }
 .presse a { font-weight: 600; }
 .presse span { color: var(--tekst-dempet); font-size: .95rem; white-space: nowrap; }
 
+/* Arrangement – fremhevet sak øverst på forsiden */
+.arrangement { background: var(--gronn-lys); border-bottom: 4px solid var(--gul); padding-block: var(--s3); }
+.arrangement__indre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.arrangement__plakat { flex: none; display: block; width: 160px; border-radius: var(--radius-liten); overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.arrangement__plakat img { display: block; width: 100%; height: auto; }
+.arrangement__tekst { flex: 1 1 320px; min-width: 0; }
+.arrangement__tekst h2 { margin: .1rem 0 .5rem; color: var(--gronn-mork); }
+.arrangement__tekst > p { max-width: 60ch; }
+.arrangement__lenke { margin: var(--s2) 0 0; font-weight: 600; }
+@media (min-width: 48rem) { .arrangement__plakat { width: 220px; } }
+
 /* Aktuelt (genereres fra data/aktuelt.json) */
 .aktuelt { padding-block: var(--s4); border-bottom: 1px solid var(--linje); }
 .aktuelt__tittel { font-size: 1.1rem; text-transform: none; margin-bottom: var(--s2); color: var(--gronn); }
