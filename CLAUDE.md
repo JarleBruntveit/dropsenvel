@@ -25,6 +25,7 @@ turneringer sammen med Idrettslaget Gøy Haugesund, og planer om en aktivitets- 
 
 ```
 index.html          forsiden (én side med seksjoner)
+eventyrskogen.html  Eventyrskogen: eventyret «Draugen av Dropsen» for barnehager + konseptbilder (KI-merket)
 personvern.html     personvernerklæring
 css/style.css       hele designsystemet – ett stilark
 js/main.js          mobilmeny + kontaktskjema (siden skal virke uten JS)

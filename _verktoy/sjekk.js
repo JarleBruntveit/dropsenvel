@@ -92,7 +92,7 @@ for (const fil of sider) {
 for (const f of fs.readdirSync(path.join(ROT, "img"))) {
   const kb = fs.statSync(path.join(ROT, "img", f)).size / 1024;
   if (kb > 700) fy(`img/${f}`, `er ${Math.round(kb)} KB – maks 700 KB. Gjør bildet mindre.`);
-  if (/\.(jpe?g|png)$/i.test(f) && f !== "og-dropsen.jpg") fy(`img/${f}`, "bruk WebP på siden (bare og-bildet kan være JPG)");
+  if (/\.(jpe?g|png)$/i.test(f) && !/^og-[a-z0-9-]+\.jpg$/.test(f)) fy(`img/${f}`, "bruk WebP på siden (bare og-bilder, og-*.jpg, kan være JPG)");
 }
 
 // Sitemap skal ha med alle sider
