@@ -224,6 +224,7 @@ p { margin: 0 0 var(--s2); }
 
 /* Kort */
 .kort-rad { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+@media (min-width: 900px) { .kort-rad { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .kort { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); padding: var(--s3); }
 .kort p { margin: 0; color: #cfdcd3; }
 .kort__ikon { width: 44px; height: 44px; color: var(--gul); margin-bottom: var(--s2); }
@@ -282,6 +283,54 @@ p { margin: 0 0 var(--s2); }
 /* Enkel tekstside (personvern) */
 .tekstside { padding-block: var(--s5); }
 .tekstside h2 { font-size: 1.4rem; margin-top: var(--s4); }
+
+/* ---------- Eventyrskogen ---------- */
+.meny a[aria-current="page"] { color: var(--gronn); text-decoration: underline; text-decoration-thickness: 2px; }
+
+.konsept { display: grid; gap: var(--s3); margin-top: var(--s4); }
+@media (min-width: 900px) { .konsept { grid-template-columns: 1fr 1fr; } }
+.konsept .bilde-ramme img { aspect-ratio: 16 / 9; }
+.ki-merke { display: inline-block; margin-left: .35rem; font-size: .8rem; font-weight: 600; color: var(--tekst-dempet); background: var(--hvit); border: 1px solid var(--linje); border-radius: 999px; padding: 0 .55rem; }
+
+@media (min-width: 1000px) { .kort-rad--lys { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.kort--lys { background: var(--hvit); border-color: var(--linje); border-top: 4px solid var(--gul); }
+.kort--lys p { color: var(--tekst-dempet); }
+
+/* Selve eventyret: litt større skrift og serif for høytlesing */
+.eventyr { font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; font-size: clamp(1.08rem, 1rem + .35vw, 1.25rem); line-height: 1.7; }
+.eventyr h2, .eventyr h3, .eventyr .stikktittel, .eventyr figcaption, .eventyr .knapp { font-family: var(--font-tittel); }
+.eventyr__bilde { margin: var(--s3) 0 var(--s4); }
+.eventyr__bilde img { border-radius: var(--radius); box-shadow: var(--skygge); width: 100%; }
+.eventyr__bilde figcaption { margin-top: var(--s1); color: var(--tekst-dempet); font-size: .95rem; }
+.eventyr__skille { border: 0; text-align: center; margin: var(--s4) 0; }
+.eventyr__skille::after { content: "✦  ✦  ✦"; color: var(--gul-mork); letter-spacing: .4em; }
+.eventyr__sang, .eventyr__sang-tekst { font-style: italic; }
+.eventyr__sang { margin: var(--s3) 0; padding: var(--s2) var(--s3); border-left: 4px solid var(--gul); background: var(--gronn-lys); border-radius: 0 var(--radius-liten) var(--radius-liten) 0; }
+.eventyr__sang p { margin: 0; }
+.eventyr__slutt { font-weight: 700; text-align: center; margin-top: var(--s4); color: var(--gronn); }
+.eventyr__ekstra { display: grid; gap: var(--s2); margin-top: var(--s5); font-size: 1rem; }
+@media (min-width: 700px) { .eventyr__ekstra { grid-template-columns: 3fr 2fr; } }
+.eventyr__boks { background: var(--gronn-lys); border-radius: var(--radius); padding: var(--s3); }
+.eventyr__boks ol { padding-left: 1.3rem; margin: 0 0 var(--s2); }
+.eventyr__boks li { margin-bottom: .4rem; }
+.eventyr__boks p:last-child { margin-bottom: 0; }
+.skriv-ut-rad { margin-top: var(--s4); text-align: center; }
+
+.info--mork div { border-bottom-color: rgba(255,255,255,.18); }
+.info--mork dt { color: var(--hvit); }
+.info--mork dd { color: #cfdcd3; }
+.seksjon--mork a:not(.knapp) { color: var(--gul); }
+.kontakt-tekst { margin-top: var(--s3); font-size: .95rem; }
+
+/* Utskrift: bare eventyret */
+@media print {
+  .topp, .hopp, .hero, .bunn, #skogen, #slik-kan-den-bli, #barnehager, .skriv-ut-rad, .aktuelt { display: none !important; }
+  body { background: #fff; color: #000; }
+  .seksjon { padding: 0; }
+  .eventyr { font-size: 12pt; max-width: none; }
+  .eventyr__bilde img { box-shadow: none; max-height: 9cm; width: auto; }
+  .eventyr__boks, .eventyr__sang { background: none; border: 1px solid #999; break-inside: avoid; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

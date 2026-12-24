@@ -31,6 +31,13 @@
      Validerer feltene og åpner e-postprogrammet med ferdig utfylt melding.
      Bytt til en skjematjeneste (f.eks. Netlify Forms / Formspree) senere
      hvis dere vil motta henvendelser uten at brukeren må sende e-post selv. */
+  /* ---------- Skriv ut-knapp (Eventyrskogen) ----------
+     Knappen er skjult uten JS, siden utskrift krever script. */
+  document.querySelectorAll("[data-skriv-ut]").forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener("click", function () { window.print(); });
+  });
+
   var skjema = document.getElementById("kontaktskjema");
   if (!skjema) return;
 

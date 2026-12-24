@@ -3,6 +3,13 @@
   "maks": 3,
   "saker": [
     {
+      "dato": "2026-12-24",
+      "tittel": "Ny idé: Eventyrskogen på Dropsen",
+      "tekst": "Den lille skogen skal bli en eventyrskog for barnehager. Les eventyret om Draugen av Dropsen og se hvordan skogen kan bli.",
+      "lenke": "eventyrskogen.html",
+      "lenketekst": "Gå til Eventyrskogen"
+    },
+    {
       "dato": "2026-12-19",
       "tittel": "Romjulsturnering i petanque søndag 27. desember",
       "tekst": "Kl. 11 på Dropsen. Gratis, og du kan komme alene eller med eget lag på inntil 3 spillere. Vi har kuler til utlån og varm grill – ta med egen grillmat og kaffe. Meld deg gjerne på, så blir lagoppsettet enklere.",
