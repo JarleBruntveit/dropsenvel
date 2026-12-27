@@ -501,6 +501,8 @@ body.storskjerm .avle__tre { grid-auto-columns: minmax(18em, 1fr); }
 .resultat__bilder { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: var(--s3); }
 .resultat__bilde { margin: 0; }
 .resultat__bilde img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-liten); }
+.resultat__bilde:first-child { grid-column: 1 / -1; }
+.resultat__bilde:first-child img { aspect-ratio: auto; }
 
 /* resultater.html */
 .resultater { display: grid; gap: var(--s4); margin-top: var(--s4); }
