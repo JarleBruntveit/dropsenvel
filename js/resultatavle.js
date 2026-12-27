@@ -185,6 +185,182 @@
     lagre();
   }
 
+  /* ---------- Resultatliste ---------- */
+  function lokalDato() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  /* Plasseringer i et tre: vinner, finalist, så taperne i hver runde bakover (delt plass) */
+  function plasseringer(runder) {
+    var ut = [], finale = runder[runder.length - 1][0];
+    if (finale.vinner === undefined || finale.vinner === null) return ut;
+    ut.push({ plass: 1, lag: [lagNavn(finale.vinner)] });
+    var neste = 2;
+    for (var r = runder.length - 1; r >= 0; r--) {
+      var tapere = runder[r].filter(function (k) { return !k.fri && harRes(k); })
+        .map(function (k) { return lagNavn(k.vinner === k.a ? k.b : k.a); });
+      if (!tapere.length) continue;
+      ut.push({ plass: neste, lag: tapere });
+      neste += tapere.length;
+    }
+    return ut;
+  }
+
+  function lagResultat() {
+    var deler = [];
+    ["A", "B"].forEach(function (navn) {
+      var runder = S.sluttspill && S.sluttspill[navn] ? tre(navn) : null;
+      if (!runder) return;
+      var finale = runder[runder.length - 1][0];
+      deler.push({
+        navn: navn === "A" ? (S.sluttspill.B ? "A-sluttspill" : "Sluttspill") : "B-sluttspill",
+        ferdig: finale.vinner !== undefined && finale.vinner !== null,
+        plasseringer: plasseringer(runder),
+        runder: runder.map(function (kamper) {
+          return { navn: rundeNavn(kamper.length), kamper: kamper.filter(function (k) { return !k.fri && harRes(k); })
+            .map(function (k) { return { a: lagNavn(k.a), b: lagNavn(k.b), pa: k.pa, pb: k.pb }; }) };
+        })
+      });
+    });
+    return {
+      type: "dropsen-resultat", v: 1, navn: S.navn, dato: S.dato || lokalDato(), antallLag: S.lag.length,
+      sluttspill: deler,
+      puljer: S.puljer.map(function (p) {
+        return { navn: p.navn, tabell: tabell(p).map(function (r) {
+          return { lag: lagNavn(r.id), k: r.k, s: r.v, t: r.t, for: r.for, mot: r.mot };
+        }) };
+      })
+    };
+  }
+
+  function filnavn(res, ending) {
+    return "resultater-" + window.DropsenResultat.slug(res) + "." + ending;
+  }
+
+  function lastNed(blob, navn) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = navn;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function meld(tekst) {
+    var st = document.getElementById("resultat-status");
+    if (st) st.textContent = tekst;
+  }
+
+  function kopierTekst(tekst) {
+    function reserve() {
+      var felt = document.getElementById("resultat-tekst");
+      if (felt) { felt.hidden = false; felt.value = tekst; felt.focus(); felt.select(); }
+      meld("Teksten er markert. Kopier den med Ctrl+C (eller hold fingeren på den på mobil).");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tekst).then(function () { meld("Teksten er kopiert. Lim den inn i et innlegg på Facebook."); }, reserve);
+    } else reserve();
+  }
+
+  /* Resultatbilde 1080 × 1350 (Facebook/Instagram stående), i sidens farger */
+  function lagBilde(res, ferdig) {
+    var css = getComputedStyle(document.documentElement);
+    function farge(v) { return css.getPropertyValue(v).trim(); }
+    var F = { bak: farge("--gronn-mork"), gronn: farge("--gronn"), gul: farge("--gul"), hvit: farge("--hvit"), lys: farge("--gronn-lys") };
+    var font = css.getPropertyValue("--font-tittel").trim() || "system-ui, sans-serif";
+    var B = 1080, H = 1350, M = 80;
+    var c = document.createElement("canvas");
+    c.width = B; c.height = H;
+    var g = c.getContext("2d");
+
+    function brytLinjer(tekst, maksBredde) {
+      var ord = String(tekst).split(" "), linjer = [], linje = "";
+      ord.forEach(function (o) {
+        var forsok = linje ? linje + " " + o : o;
+        if (g.measureText(forsok).width > maksBredde && linje) { linjer.push(linje); linje = o; } else linje = forsok;
+      });
+      if (linje) linjer.push(linje);
+      return linjer;
+    }
+
+    // Innhold: overskrift + per sluttspill topp 3 og finale. Skaler ned hvis det ikke får plass.
+    function tegnAlt(skala, tegn) {
+      var y = M;
+      function tekst(t, str, vekt, fargeV, x, maks) {
+        g.font = vekt + " " + Math.round(str * skala) + "px " + font;
+        var linjer = brytLinjer(t, maks || (B - 2 * M));
+        linjer.forEach(function (l) {
+          y += Math.round(str * skala * 1.15);
+          if (tegn) { g.fillStyle = fargeV; g.fillText(l, x || M, y); }
+        });
+      }
+      if (tegn) {
+        g.fillStyle = F.bak; g.fillRect(0, 0, B, H);
+        g.fillStyle = F.gul; g.fillRect(0, 0, B, 16);
+      }
+      tekst("PETANQUE PÅ DROPSEN", 30, "700", F.gul);
+      y += 10 * skala;
+      tekst(res.navn, 76, "800", F.hvit);
+      y += 6 * skala;
+      tekst(window.DropsenResultat.datoTekst(res.dato) + " · " + res.antallLag + " lag", 34, "500", F.lys);
+      res.sluttspill.forEach(function (s) {
+        y += 56 * skala;
+        tekst(s.navn.toUpperCase(), 30, "700", F.gul);
+        y += 8 * skala;
+        s.plasseringer.filter(function (p) { return p.plass <= 3; }).forEach(function (p) {
+          var med = { 1: "🥇", 2: "🥈", 3: "🥉" }[p.plass];
+          tekst(med + "  " + p.lag.join(" og "), p.plass === 1 ? 58 : 44, p.plass === 1 ? "800" : "600", F.hvit);
+          y += 8 * skala;
+        });
+        var finale = s.runder.length ? s.runder[s.runder.length - 1].kamper[0] : null;
+        if (finale) tekst("Finale: " + finale.a + " " + finale.pa + "–" + finale.pb + " " + finale.b, 30, "500", F.lys);
+      });
+      if (tegn) {
+        g.fillStyle = F.gul;
+        g.font = "700 " + 34 + "px " + font;
+        g.fillText("dropsenvel.no", M, H - M);
+        if (!ferdig) {
+          g.fillStyle = F.lys; g.font = "600 28px " + font;
+          g.textAlign = "right"; g.fillText("Foreløpige resultater", B - M, H - M); g.textAlign = "left";
+        }
+      }
+      return y;
+    }
+    var skala = 1;
+    while (skala > 0.5 && tegnAlt(skala, false) > H - M - 90) skala -= 0.05;
+    tegnAlt(skala, true);
+    return c;
+  }
+
+  function visResultat() {
+    var res = lagResultat();
+    var ferdig = res.sluttspill.length && res.sluttspill.every(function (s) { return s.ferdig; });
+    return '<section class="avle__resultat" aria-labelledby="resultat-tittel">' +
+      '<div class="avle__resultat-hode"><p class="stikktittel">Etter turneringen</p><h3 id="resultat-tittel">Publiser resultatlisten</h3>' +
+      '<p class="avle__hjelp">' + (ferdig ? "Alle finaler er spilt. Velg hvordan du vil dele resultatene."
+        : "Finalene er ikke ferdige ennå. Du kan dele nå, men resultatene merkes som ikke ferdige.") + "</p></div>" +
+      '<div class="avle__resultat-knapper">' +
+      '<div class="avle__resultat-valg"><h4>Facebook</h4><div class="knapper">' +
+      '<button class="knapp knapp--liten" type="button" data-handling="kopier-tekst">Kopier tekst</button>' +
+      '<button class="knapp knapp--liten knapp--omriss" type="button" data-handling="last-bilde">Last ned resultatbilde</button></div></div>' +
+      '<div class="avle__resultat-valg"><h4>Utskrift</h4><div class="knapper">' +
+      '<button class="knapp knapp--liten knapp--omriss" type="button" data-handling="skriv-resultat">Skriv ut eller lagre som PDF</button></div></div>' +
+      '<div class="avle__resultat-valg"><h4>Dropsenvel.no</h4><div class="knapper">' +
+      '<button class="knapp knapp--liten knapp--omriss" type="button" data-handling="last-fil">Last ned resultatfil</button>' +
+      '<a class="knapp knapp--liten knapp--omriss" href="' + epostLenke(res) + '">Send på e-post</a></div>' +
+      '<p class="avle__hjelp">Send resultatfila til Claude i chatten, eller send e-posten til dropsenvel@gmail.com. Da legges resultatene ut på nettsiden etter godkjenning.</p></div>' +
+      "</div>" +
+      '<p class="status" id="resultat-status" role="status" aria-live="polite"></p>' +
+      '<label class="sr" for="resultat-tekst">Resultattekst</label><textarea class="avle__resultat-tekst" id="resultat-tekst" rows="10" readonly hidden></textarea>' +
+      '<div class="avle__resultat-liste">' + window.DropsenResultat.lagHtml(res, { h: 3 }) + "</div>" +
+      "</section>";
+  }
+
+  function epostLenke(res) {
+    var tekst = window.DropsenResultat.lagTekst(res) + "\n\n--- Resultatfil til dropsenvel.no (ikke endre) ---\n" + JSON.stringify(res);
+    return "mailto:dropsenvel@gmail.com?subject=" + encodeURIComponent("Resultater: " + res.navn) + "&body=" + encodeURIComponent(tekst);
+  }
+
   /* ---------- Oppsett ---------- */
   function forslagPuljer(n) {
     if (n <= 5) return 1;
@@ -288,6 +464,7 @@
         lag: lag, puljer: puljer,
         videre: parseInt(feltVidere.value, 10) || 2,
         medB: document.getElementById("t-medb").checked,
+        dato: lokalDato(),
         fase: "puljer", sluttspill: null
       };
       lagre();
@@ -395,6 +572,7 @@
     if (iSluttspill) {
       html += '<div class="avle__sluttspill">' + visTre("A", S.sluttspill.B ? "A-sluttspill" : "Sluttspill") + (S.sluttspill.B ? visTre("B", "B-sluttspill") : "") + "</div>";
       if (!storskjerm) {
+        html += visResultat();
         html += '<details class="avle__detaljer"><summary>Resultater fra puljespillet</summary><div class="avle__puljer">' +
           S.puljer.map(function (p, i) { return visPulje(p, i, true); }).join("") + "</div>" +
           '<p><button class="knapp knapp--liten knapp--omriss" type="button" data-handling="tilbake">Tilbake til puljespillet</button> ' +
@@ -508,6 +686,24 @@
       startSluttspill(); tegn();
       var t = rot.querySelector("h2");
       if (t) { t.setAttribute("tabindex", "-1"); t.focus(); }
+    } else if (h === "kopier-tekst") {
+      kopierTekst(window.DropsenResultat.lagTekst(lagResultat()));
+    } else if (h === "last-bilde") {
+      var r1 = lagResultat();
+      var ferdig = r1.sluttspill.length && r1.sluttspill.every(function (x) { return x.ferdig; });
+      lagBilde(r1, ferdig).toBlob(function (blob) {
+        if (blob) { lastNed(blob, filnavn(r1, "png")); meld("Resultatbildet er lastet ned. Last det opp på Facebook."); }
+      }, "image/png");
+    } else if (h === "last-fil") {
+      var r2 = lagResultat();
+      lastNed(new Blob([JSON.stringify(r2, null, 2)], { type: "application/json" }), filnavn(r2, "json"));
+      meld("Resultatfila er lastet ned. Send den til Claude eller på e-post til dropsenvel@gmail.com.");
+    } else if (h === "skriv-resultat") {
+      document.body.classList.add("skriv-resultat");
+      var d = rot.querySelector(".avle__resultat-liste details");
+      if (d) d.open = true;
+      window.print();
+      setTimeout(function () { document.body.classList.remove("skriv-resultat"); }, 500);
     } else if (h === "tilbake") {
       S.fase = "puljer"; S.sluttspill = null; lagre(); tegn();
     }

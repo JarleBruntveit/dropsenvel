@@ -111,6 +111,14 @@ try {
   fy("index.html", (e.stderr || "").toString().trim() || "Aktuelt er ikke oppdatert");
 }
 
+// Resultater skal være bygget fra data/resultater.json
+try {
+  execFileSync(process.execPath, [path.join(__dirname, "bygg-resultater.js"), "--sjekk"], { stdio: "pipe" });
+  ok("Resultater er oppdatert");
+} catch (e) {
+  fy("resultater.html", (e.stderr || "").toString().trim() || "Resultater er ikke oppdatert");
+}
+
 if (feil.length) {
   console.error(`\n✗ ${feil.length} feil:\n` + feil.map((f) => "  - " + f).join("\n"));
   process.exit(1);

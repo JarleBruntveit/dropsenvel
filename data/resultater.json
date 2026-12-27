@@ -1,0 +1,4 @@
+{
+  "_info": "Resultater fra petanqueturneringer som vises på resultater.html. Legg til en resultatfil fra resultatavla («Last ned resultatfil») i listen «turneringer». Kjør «node _verktoy/bygg-resultater.js» etter endring.",
+  "turneringer": []
+}

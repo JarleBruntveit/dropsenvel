@@ -445,6 +445,66 @@ body.storskjerm .avle__tre { grid-auto-columns: minmax(18em, 1fr); }
   .avle__detaljer:not([open]) > *:not(summary) { display: block; }
 }
 
+/* Publiser resultatlisten (i resultatavla) */
+.avle__resultat { margin-top: var(--s4); background: var(--hvit); border: 1px solid var(--linje); border-top: 5px solid var(--gul); border-radius: var(--radius); padding: var(--s3); display: grid; gap: var(--s3); }
+.avle__resultat-hode h3 { margin: 0 0 .3rem; color: var(--gronn-mork); }
+.avle__resultat-hode .stikktittel { margin: 0; }
+.avle__resultat-knapper { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.avle__resultat-valg h4 { font-size: 1rem; margin: 0 0 var(--s1); }
+.avle__resultat-valg .knapper { gap: var(--s1); }
+.avle__resultat-valg .avle__hjelp { margin-top: var(--s1); }
+.avle__resultat-tekst { width: 100%; font: inherit; font-size: .95rem; padding: var(--s1); border: 2px solid var(--gronn); border-radius: var(--radius-liten); }
+.avle__resultat-tekst[hidden] { display: none; }
+.avle__resultat-liste { border-top: 1px solid var(--linje); padding-top: var(--s3); }
+
+/* Resultatliste (felles for avla og resultater.html) */
+.resultat__tittel { margin: 0; color: var(--gronn-mork); }
+.resultat__meta { color: var(--tekst-dempet); font-weight: 600; margin: .3rem 0 var(--s2); }
+.resultat__del { margin-top: var(--s3); }
+.resultat__del > h3, .resultat__del > h4 { font-size: 1.1rem; color: var(--gronn); margin-bottom: var(--s1); }
+.resultat__plasser { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.resultat__plass { display: grid; grid-template-columns: 3.6em 1fr; column-gap: .4rem; align-items: baseline; padding: .35rem .7rem; border-radius: var(--radius-liten); background: var(--bakgrunn); }
+.resultat__plass--1 { background: var(--gul); font-size: 1.2em; }
+.resultat__plass--2, .resultat__plass--3 { background: var(--gronn-lys); }
+.resultat__nr { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.resultat__lag { font-weight: 700; }
+.resultat__delt { grid-column: 2; color: var(--tekst-dempet); font-size: .9rem; }
+.resultat__runder { margin: var(--s2) 0 0; display: grid; gap: .4rem; font-size: .95rem; }
+.resultat__runder div { display: grid; gap: .1rem .8rem; }
+@media (min-width: 640px) { .resultat__runder div { grid-template-columns: 9rem 1fr; } }
+.resultat__runder dt { font-weight: 700; color: var(--tekst-dempet); }
+.resultat__runder dd { margin: 0; display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+.resultat__kamp { font-variant-numeric: tabular-nums; }
+.resultat__kamp .er-vinner { font-weight: 700; }
+.resultat__puljer { margin-top: var(--s3); }
+.resultat__puljer summary { cursor: pointer; font-weight: 700; color: var(--gronn); padding: var(--s1) 0; }
+.resultat__puljeliste { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: var(--s1); }
+.resultat__tabell-ramme { overflow-x: auto; }
+.resultat__tabell { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.resultat__tabell caption { text-align: left; font-weight: 700; padding-bottom: .3rem; }
+.resultat__tabell th, .resultat__tabell td { padding: .35rem .3rem; border-bottom: 1px solid var(--linje); text-align: center; white-space: nowrap; }
+.resultat__tabell th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tekst-dempet); }
+.resultat__tabell abbr { text-decoration: none; }
+.resultat__tabell .resultat__venstre { text-align: left; width: 100%; white-space: normal; }
+
+/* resultater.html */
+.resultater { display: grid; gap: var(--s4); margin-top: var(--s4); }
+.resultater > .resultat { background: var(--hvit); border: 1px solid var(--linje); border-top: 5px solid var(--gronn); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
+.resultater__tom { color: var(--tekst-dempet); }
+
+@media print {
+  body.skriv-resultat .topp, body.skriv-resultat .bunn, body.skriv-resultat .hopp, body.skriv-resultat .avle-side__intro,
+  body.skriv-resultat .avle-side__info, body.skriv-resultat .avle__topp, body.skriv-resultat .avle__sluttspill,
+  body.skriv-resultat .avle__detaljer, body.skriv-resultat .avle__resultat-hode, body.skriv-resultat .avle__resultat-knapper,
+  body.skriv-resultat #resultat-status, body.skriv-resultat .avle__resultat-tekst, body.skriv-resultat .avle__bekreft { display: none !important; }
+  body.skriv-resultat .avle__resultat { border: 0; padding: 0; margin: 0; }
+  body.skriv-resultat .avle__resultat-liste { border: 0; padding: 0; }
+  .resultat__puljer > *:not(summary) { display: block; }
+  .resultat__puljer summary { display: none; }
+  .resultat__plass { background: none !important; border: 1px solid #999; }
+  .resultater > .resultat { break-inside: avoid; border: 1px solid #999; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
