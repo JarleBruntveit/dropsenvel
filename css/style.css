@@ -332,6 +332,119 @@ p { margin: 0 0 var(--s2); }
   .eventyr__boks, .eventyr__sang { background: none; border: 1px solid #999; break-inside: avoid; }
 }
 
+/* ---------- Resultatavle (resultatavle.html) ---------- */
+.avle-side { padding-block: var(--s4) var(--s6); }
+.avle-side__intro { margin-bottom: var(--s3); }
+.avle-side__intro h1 { color: var(--gronn-mork); }
+.avle-side__info { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--linje); max-width: 760px; }
+.avle-side__info h2 { font-size: 1.4rem; }
+
+.avle__oppsett { max-width: 760px; }
+.avle__tittel { font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); margin: 0; color: var(--gronn-mork); }
+.avle__hjelp { font-size: .95rem; color: var(--tekst-dempet); margin: 0; }
+.avle__felt-rad { display: grid; gap: var(--s2); }
+@media (min-width: 600px) { .avle__felt-rad { grid-template-columns: 1fr 1fr; align-items: end; } }
+.avle__valg { display: flex; gap: .6rem; align-items: flex-start; font-weight: 600; }
+.avle__valg input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; accent-color: var(--gronn); flex: none; }
+.avle__oppsummering { margin: 0; padding: var(--s2); background: var(--gronn-lys); border-radius: var(--radius-liten); font-weight: 600; color: var(--gronn-mork); }
+.avle__oppsummering:empty { display: none; }
+
+.avle__topp { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); }
+.avle__topp .stikktittel { margin: 0; }
+.avle__verktoy { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.avle__slett { border-color: var(--feil); color: var(--feil); }
+.avle__slett:hover { background: var(--feil); border-color: var(--feil); color: var(--hvit); }
+.avle__slett-ja { background: var(--feil); border-color: var(--feil); color: var(--hvit); }
+.avle__slett-ja:hover { background: var(--feil); border-color: var(--feil); color: var(--hvit); filter: brightness(.85); }
+.avle__bekreft { background: var(--hvit); border: 2px solid var(--feil); border-radius: var(--radius); padding: var(--s3); margin-bottom: var(--s3); }
+.avle__varsel { background: var(--hvit); border-left: 5px solid var(--gul-mork); padding: var(--s2) var(--s3); border-radius: var(--radius-liten); font-weight: 600; }
+
+.avle__puljer { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.avle__pulje, .avle__tre-del { background: var(--hvit); border: 1px solid var(--linje); border-top: 5px solid var(--gronn); border-radius: var(--radius); padding: var(--s2); min-width: 0; }
+.avle__pulje h3, .avle__tre-del h3 { margin-bottom: var(--s1); color: var(--gronn-mork); }
+.avle__tabell-ramme { overflow-x: auto; }
+.avle__tabell { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.avle__tabell th, .avle__tabell td { padding: .45rem .4rem; text-align: center; border-bottom: 1px solid var(--linje); white-space: nowrap; }
+.avle__tabell th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tekst-dempet); }
+.avle__tabell abbr { text-decoration: none; }
+.avle__tabell .avle__venstre { text-align: left; white-space: normal; font-weight: 600; width: 100%; }
+.avle__tabell tr.er-videre td { background: var(--gronn-lys); }
+.avle__tabell tr.er-videre td:first-child { box-shadow: inset 4px 0 0 var(--gul); }
+
+.avle__runde { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gronn); margin: var(--s2) 0 .4rem; }
+.avle__fri { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--tekst-dempet); font-size: .9rem; }
+.avle__kamper { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.avle__kamp {
+  display: grid; grid-template-columns: minmax(0, 1fr) 3.4rem; grid-template-areas: "la sa" "lb sb" "f f"; align-items: center; gap: .3rem .6rem;
+  background: var(--bakgrunn); border: 1px solid var(--linje); border-radius: var(--radius-liten); padding: .35rem .5rem;
+}
+.avle__kamp.er-ferdig { background: var(--hvit); }
+.avle__lag { font-weight: 600; overflow-wrap: break-word; line-height: 1.25; min-width: 0; }
+.avle__kamp > :nth-child(1) { grid-area: la; }
+.avle__kamp > :nth-child(2) { grid-area: sa; }
+.avle__kamp > :nth-child(3) { display: none; }
+.avle__kamp > :nth-child(4) { grid-area: sb; }
+.avle__kamp > :nth-child(5) { grid-area: lb; }
+.avle__lag.er-vinner { color: var(--gronn-mork); font-weight: 800; }
+.avle__lag.er-vinner::after { content: " ✓"; color: var(--gronn); }
+.avle__mot { text-align: center; color: var(--tekst-dempet); }
+.avle__inn, .avle__poeng {
+  width: 100%; min-height: 44px; text-align: center; font: 700 1.15rem/1 var(--font); font-variant-numeric: tabular-nums;
+  border: 2px solid var(--linje); border-radius: var(--radius-liten); background: var(--hvit); color: var(--tekst); padding: 0;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.avle__poeng { display: grid; place-items: center; border-color: transparent; background: var(--gronn-lys); }
+.avle__inn::-webkit-outer-spin-button, .avle__inn::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.avle__inn:focus { border-color: var(--gronn); outline: none; box-shadow: 0 0 0 3px rgba(242,194,48,.6); }
+.avle__inn[aria-invalid="true"] { border-color: var(--feil); }
+.avle__kampfeil { grid-area: f; }
+.avle__kampfeil[hidden] { display: none; }
+.avle__kamp--fri, .avle__kamp--venter { color: var(--tekst-dempet); }
+.avle__kamp--fri { grid-template-areas: "la sa"; grid-template-columns: minmax(0, 1fr) auto; }
+.avle__kamp--venter { grid-template-areas: "la" "lb"; grid-template-columns: 1fr; }
+.avle__kamp--venter > :nth-child(2) { display: none; }
+.avle__kamp--venter > :nth-child(3) { display: block; grid-area: lb; }
+
+@media (max-width: 34rem) {
+  .avle__tre { grid-auto-columns: minmax(230px, 85%); }
+  .avle__tabell th, .avle__tabell td { padding-inline: .2rem; }
+  .avle__pulje, .avle__tre-del { padding: var(--s2) .75rem; }
+}
+.avle__kamp--fri .avle__fri { white-space: nowrap; }
+.avle__neste { margin-top: var(--s4); display: grid; gap: var(--s1); justify-items: start; }
+.knapp:disabled, .knapp:disabled:hover { background: var(--linje); border-color: var(--linje); color: var(--tekst-dempet); cursor: not-allowed; transform: none; }
+
+.avle__sluttspill { display: grid; gap: var(--s3); }
+.avle__tre { display: grid; gap: var(--s2); grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); overflow-x: auto; padding-bottom: var(--s1); }
+.avle__tre-runde .avle__kamper { height: calc(100% - 2.2rem); align-content: space-around; }
+.avle__vinner { font-size: 1.3rem; margin: 0 0 var(--s2); padding: var(--s2); background: var(--gul); border-radius: var(--radius-liten); }
+
+.avle__detaljer { margin-top: var(--s4); }
+.avle__detaljer summary { cursor: pointer; font-weight: 700; color: var(--gronn); padding: var(--s1) 0; }
+.avle__detaljer .avle__puljer { margin: var(--s2) 0; }
+
+/* Storskjerm: bare avla, store tall */
+body.storskjerm .topp, body.storskjerm .bunn, body.storskjerm .hopp, body.storskjerm .avle-side__intro, body.storskjerm .avle-side__info { display: none; }
+body.storskjerm { background: var(--gronn-mork); }
+body.storskjerm .avle-side { padding-block: var(--s2); }
+body.storskjerm .wrap { width: min(100% - 2rem, 1800px); }
+body.storskjerm .avle__topp .stikktittel { color: var(--gul); }
+body.storskjerm .avle__tittel { color: var(--hvit); font-size: clamp(1.8rem, 1rem + 2.5vw, 3.2rem); }
+body.storskjerm .avle__verktoy .knapp { color: var(--hvit); border-color: var(--hvit); }
+body.storskjerm .avle__verktoy .knapp:hover { background: var(--hvit); color: var(--gronn-mork); }
+body.storskjerm .avle { font-size: clamp(1rem, .7rem + .9vw, 1.6rem); }
+body.storskjerm .avle__tabell { font-size: 1em; }
+body.storskjerm .avle__poeng { min-height: 2.2em; font-size: 1.2em; }
+body.storskjerm .avle__kamp { grid-template-columns: minmax(0, 1fr) 2.6em; }
+body.storskjerm .avle__tre { grid-auto-columns: minmax(18em, 1fr); }
+
+@media print {
+  .avle-side__intro, .avle-side__info, .avle__verktoy, .avle__neste, .avle__bekreft, .avle__detaljer > p { display: none !important; }
+  .avle__pulje, .avle__tre-del { break-inside: avoid; border: 1px solid #999; }
+  .avle__inn { border: 1px solid #999; }
+  .avle__detaljer:not([open]) > *:not(summary) { display: block; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
