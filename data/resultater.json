@@ -50,10 +50,28 @@
       ],
       "bilder": [
         {
+          "src": "img/romjulsturnering-2026-oversikt-800.webp",
+          "width": 800,
+          "height": 600,
+          "alt": "Romjulsturnering på grusbanen på Dropsen: spillere i vinterklær står ved kasteringene og følger kulene, med visnet gress og hvite hus bak."
+        },
+        {
+          "src": "img/romjulsturnering-2026-lagene-800.webp",
+          "width": 800,
+          "height": 800,
+          "alt": "Spillere med kuler i hendene står og prater ved en rød kastering på Dropsen før neste kast."
+        },
+        {
+          "src": "img/romjulsturnering-2026-maling-800.webp",
+          "width": 800,
+          "height": 800,
+          "alt": "En spiller sitter på huk og ser nøye på kulene for å avgjøre hvem som ligger nærmest, mens de andre ser på."
+        },
+        {
           "src": "img/romjulsturnering-2026-banen-800.webp",
           "width": 800,
           "height": 800,
-          "alt": "Kuler og en liten blå målkule på grusbanen på Dropsen i forgrunnen. Spillere står langt bak ved enden av banen, foran visnet gress og hvite hus."
+          "alt": "Kuler og en liten blå målkule på grusbanen i forgrunnen. Spillere står ved enden av banen, foran visnet gress og hvite hus."
         },
         {
           "src": "img/romjulsturnering-2026-kuler-800.webp",
