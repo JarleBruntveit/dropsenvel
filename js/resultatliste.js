@@ -52,6 +52,10 @@
     res.sluttspill.forEach(function (s) {
       if (!s.navn || !Array.isArray(s.plasseringer) || !Array.isArray(s.runder)) throw new Error(hvor + ": sluttspillet «" + (s.navn || "?") + "» er ufullstendig.");
     });
+    if (!res.sluttspill.length && !res.puljer.length) throw new Error(hvor + ": har verken sluttspill eller tabell.");
+    (res.bilder || []).forEach(function (b) {
+      if (!/^img\/[a-z0-9-]+\.webp$/.test(b.src || "") || !b.alt || !b.width || !b.height) throw new Error(hvor + ": bilder trenger src (img/….webp), alt, width og height.");
+    });
     return res;
   }
 
@@ -62,7 +66,8 @@
     var html = '<article class="resultat"' + (opt.id ? ' id="' + esc(opt.id) + '"' : "") + ">" +
       "<" + h2 + ' class="resultat__tittel">' + esc(res.navn) + "</" + h2 + ">" +
       '<p class="resultat__meta"><time datetime="' + esc(res.dato) + '">' + datoTekst(res.dato) + "</time>" +
-      (res.antallLag ? " · " + res.antallLag + " lag" : "") + "</p>";
+      (res.antallLag ? " · " + res.antallLag + " lag" : "") + (res.sluttspill.length ? "" : " · alle mot alle") + "</p>";
+    var utenSluttspill = !res.sluttspill.length;
 
     res.sluttspill.forEach(function (s) {
       html += '<section class="resultat__del"><' + h3 + ">" + esc(s.navn) + (s.ferdig ? "" : " (ikke ferdig)") + "</" + h3 + ">";
@@ -91,19 +96,28 @@
     });
 
     if (res.puljer.length) {
-      html += '<details class="resultat__puljer"><summary>Puljespillet</summary><div class="resultat__puljeliste">';
+      var medaljer = utenSluttspill && res.puljer.length === 1;
+      html += utenSluttspill ? '<div class="resultat__puljeliste resultat__puljeliste--hoved">'
+        : '<details class="resultat__puljer"><summary>Puljespillet</summary><div class="resultat__puljeliste">';
       res.puljer.forEach(function (p) {
-        html += '<div class="resultat__tabell-ramme"><table class="resultat__tabell"><caption>' + esc(p.navn) + "</caption>" +
+        html += '<div class="resultat__tabell-ramme"><table class="resultat__tabell' + (utenSluttspill ? " resultat__tabell--hoved" : "") + '"><caption>' +
+          esc(p.navn) + (utenSluttspill && res.ferdig === false ? " (ikke ferdig)" : "") + "</caption>" +
           '<thead><tr><th scope="col">#</th><th scope="col" class="resultat__venstre">Lag</th><th scope="col"><abbr title="Seire">S</abbr></th>' +
           '<th scope="col"><abbr title="Tap">T</abbr></th><th scope="col">Poeng</th><th scope="col">+/–</th></tr></thead><tbody>';
         p.tabell.forEach(function (r, i) {
           var diff = r.for - r.mot;
-          html += "<tr><td>" + (i + 1) + '</td><td class="resultat__venstre">' + esc(r.lag) + "</td><td>" + r.s + "</td><td>" + r.t +
+          var nr = medaljer && MEDALJE[i + 1] ? '<span aria-hidden="true">' + MEDALJE[i + 1] + "</span> " + (i + 1) : String(i + 1);
+          html += "<tr" + (medaljer && i === 0 ? ' class="er-vinner"' : "") + '><td class="resultat__nrcelle">' + nr + '</td><td class="resultat__venstre">' + esc(r.lag) + "</td><td>" + r.s + "</td><td>" + r.t +
             "</td><td>" + r.for + "–" + r.mot + "</td><td>" + (diff > 0 ? "+" : "") + diff + "</td></tr>";
         });
         html += "</tbody></table></div>";
       });
-      html += "</div></details>";
+      html += utenSluttspill ? "</div>" : "</div></details>";
+    }
+    if (res.bilder && res.bilder.length) {
+      html += '<div class="resultat__bilder">' + res.bilder.map(function (b) {
+        return '<figure class="resultat__bilde"><img src="' + esc(b.src) + '" width="' + b.width + '" height="' + b.height + '" loading="lazy" alt="' + esc(b.alt) + '"></figure>';
+      }).join("") + "</div>";
     }
     return html + "</article>";
   }
@@ -120,6 +134,17 @@
       if (finale && finale.kamper.length) linjer.push("Finale: " + kampTekst(finale.kamper[0]));
       linjer.push("");
     });
+    if (!res.sluttspill.length) {
+      res.puljer.forEach(function (p) {
+        linjer.push((res.puljer.length === 1 ? "TABELL" : p.navn.toUpperCase()) + (res.ferdig === false ? " (ikke ferdig)" : ""));
+        p.tabell.forEach(function (r, i) {
+          var diff = r.for - r.mot;
+          var med = res.puljer.length === 1 ? (MEDALJE[i + 1] || "  ") + " " : "";
+          linjer.push(med + (i + 1) + ". " + r.lag + " – " + r.s + (r.s === 1 ? " seier" : " seire") + ", " + r.for + "–" + r.mot + " (" + (diff > 0 ? "+" : "") + diff + ")");
+        });
+        linjer.push("");
+      });
+    }
     return linjer.join("\n").trim();
   }
 
