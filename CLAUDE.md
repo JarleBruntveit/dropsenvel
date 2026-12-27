@@ -27,10 +27,14 @@ turneringer sammen med Idrettslaget Gøy Haugesund, og planer om en aktivitets- 
 index.html          forsiden (én side med seksjoner)
 eventyrskogen.html  Eventyrskogen: eventyret «Draugen av Dropsen» for barnehager + konseptbilder (KI-merket)
 personvern.html     personvernerklæring
+resultatavle.html   resultatavle for petanqueturneringer (puljer + sluttspill), lagres bare lokalt på enheten
+resultater.html     publiserte turneringsresultater (bygges fra data/resultater.json)
 css/style.css       hele designsystemet – ett stilark
 js/main.js          mobilmeny + kontaktskjema (siden skal virke uten JS)
+js/resultatavle.js  resultatavla · js/resultatliste.js felles visning av resultatlister (avla + byggeskript)
 img/                bilder, WebP, 800 og 1600 px bredde
 data/aktuelt.json   saker under «Aktuelt» på forsiden
+data/resultater.json turneringsresultater til resultater.html
 _verktoy/           bygg- og kontrollskript (publiseres ikke)
 ```
 
@@ -40,6 +44,11 @@ _verktoy/           bygg- og kontrollskript (publiseres ikke)
 1. Legg saken øverst i `data/aktuelt.json` (dato ÅÅÅÅ-MM-DD, tittel, tekst, valgfri lenke + lenketekst).
 2. Kjør `node _verktoy/bygg-aktuelt.js`. Aldri rediger mellom `AKTUELT:START/SLUTT` i index.html for hånd.
 3. Bare de `maks` nyeste vises. Fjern gamle saker når de er utløpt.
+
+**Publisere resultater fra en turnering** (Jarle sender resultatfila `resultater-ÅÅÅÅ-MM-DD-navn.json` fra resultatavla, eller en e-post med resultatfila nederst):
+1. Lagre fila (fra e-post: JSON-en under «Resultatfil til dropsenvel.no») og kjør `node _verktoy/bygg-resultater.js --legg-til <fil>`.
+2. Legg gjerne en sak øverst i `data/aktuelt.json` med lenke til `resultater.html#<id>` (id skrives ut av kommandoen), og kjør `node _verktoy/bygg-aktuelt.js`.
+3. Aldri rediger mellom `RESULTATER:START/SLUTT` for hånd. Bare lagnavn, ingen andre personopplysninger.
 
 **Nye bilder** (kilde: Dropbox-mappen «Dropsen Vel/Bilder»):
 - Roter etter EXIF, lagre som WebP kvalitet ~72 i 800 px (og 1600 px hvis bildet brukes stort). Maks 700 KB.
