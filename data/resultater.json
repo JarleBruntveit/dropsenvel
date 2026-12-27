@@ -1,4 +1,67 @@
 {
   "_info": "Resultater fra petanqueturneringer som vises på resultater.html. Legg til en resultatfil fra resultatavla («Last ned resultatfil») i listen «turneringer». Kjør «node _verktoy/bygg-resultater.js» etter endring.",
-  "turneringer": []
+  "turneringer": [
+    {
+      "type": "dropsen-resultat",
+      "v": 1,
+      "navn": "Romjulsturnering 2026",
+      "dato": "2026-12-27",
+      "antallLag": 4,
+      "ferdig": true,
+      "sluttspill": [],
+      "puljer": [
+        {
+          "navn": "Tabell",
+          "tabell": [
+            {
+              "lag": "Amatørane",
+              "k": 3,
+              "s": 3,
+              "t": 0,
+              "for": 39,
+              "mot": 24
+            },
+            {
+              "lag": "Jimmi",
+              "k": 3,
+              "s": 2,
+              "t": 1,
+              "for": 38,
+              "mot": 26
+            },
+            {
+              "lag": "Bjelleklang",
+              "k": 3,
+              "s": 1,
+              "t": 2,
+              "for": 25,
+              "mot": 29
+            },
+            {
+              "lag": "Torilds engler",
+              "k": 3,
+              "s": 0,
+              "t": 3,
+              "for": 16,
+              "mot": 39
+            }
+          ]
+        }
+      ],
+      "bilder": [
+        {
+          "src": "img/romjulsturnering-2026-banen-800.webp",
+          "width": 800,
+          "height": 800,
+          "alt": "Kuler og en liten blå målkule på grusbanen på Dropsen i forgrunnen. Spillere står langt bak ved enden av banen, foran visnet gress og hvite hus."
+        },
+        {
+          "src": "img/romjulsturnering-2026-kuler-800.webp",
+          "width": 800,
+          "height": 800,
+          "alt": "Nærbilde av petanquekuler som ligger samlet rundt den blå målkula på grusen, med en rød kastering i bakgrunnen."
+        }
+      ]
+    }
+  ]
 }

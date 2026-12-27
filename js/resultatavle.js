@@ -223,8 +223,10 @@
         })
       });
     });
+    var ferdig = deler.length ? deler.every(function (d) { return d.ferdig; }) : S.puljer.every(puljeFerdig);
     return {
       type: "dropsen-resultat", v: 1, navn: S.navn, dato: S.dato || lokalDato(), antallLag: S.lag.length,
+      ferdig: ferdig,
       sluttspill: deler,
       puljer: S.puljer.map(function (p) {
         return { navn: p.navn, tabell: tabell(p).map(function (r) {
@@ -284,11 +286,15 @@
     }
 
     // Innhold: overskrift + per sluttspill topp 3 og finale. Skaler ned hvis det ikke får plass.
+    var forBred = false;
     function tegnAlt(skala, tegn) {
       var y = M;
+      forBred = false;
       function tekst(t, str, vekt, fargeV, x, maks) {
         g.font = vekt + " " + Math.round(str * skala) + "px " + font;
         var linjer = brytLinjer(t, maks || (B - 2 * M));
+        // Store titler/rader skal holde seg på én linje per ord-gruppe og innenfor margen
+        if (linjer.length > (str >= 70 ? 2 : 1) || linjer.some(function (l) { return g.measureText(l).width > B - 2 * M; })) forBred = true;
         linjer.forEach(function (l) {
           y += Math.round(str * skala * 1.15);
           if (tegn) { g.fillStyle = fargeV; g.fillText(l, x || M, y); }
@@ -315,6 +321,21 @@
         var finale = s.runder.length ? s.runder[s.runder.length - 1].kamper[0] : null;
         if (finale) tekst("Finale: " + finale.a + " " + finale.pa + "–" + finale.pb + " " + finale.b, 30, "500", F.lys);
       });
+      // Uten sluttspill: tabellene
+      if (!res.sluttspill.length) {
+        res.puljer.forEach(function (p) {
+          y += 56 * skala;
+          tekst((res.puljer.length === 1 ? "TABELL" : p.navn.toUpperCase()), 30, "700", F.gul);
+          y += 8 * skala;
+          p.tabell.slice(0, 8).forEach(function (r, i) {
+            var diff = r.for - r.mot;
+            var med = res.puljer.length === 1 ? ({ 0: "🥇", 1: "🥈", 2: "🥉" }[i] || (i + 1) + ".") : (i + 1) + ".";
+            tekst(med + "  " + r.lag + "   " + r.s + (r.s === 1 ? " seier" : " seire") + " · " + (diff > 0 ? "+" : "") + diff,
+              i === 0 ? 52 : 40, i === 0 ? "800" : "600", F.hvit);
+            y += 6 * skala;
+          });
+        });
+      }
       if (tegn) {
         g.fillStyle = F.gul;
         g.font = "700 " + 34 + "px " + font;
@@ -326,19 +347,22 @@
       }
       return y;
     }
-    var skala = 1;
-    while (skala > 0.5 && tegnAlt(skala, false) > H - M - 90) skala -= 0.05;
+    // Start stort og skaler ned til alt får plass, så bildet blir fylt også med få lag
+    var skala = 1.3;
+    while (skala > 0.5 && (tegnAlt(skala, false) > H - M - 90 || forBred)) skala -= 0.05;
     tegnAlt(skala, true);
     return c;
   }
 
   function visResultat() {
     var res = lagResultat();
-    var ferdig = res.sluttspill.length && res.sluttspill.every(function (s) { return s.ferdig; });
+    var ferdig = res.ferdig;
+    var hjelp = res.sluttspill.length
+      ? (ferdig ? "Alle finaler er spilt. Velg hvordan du vil dele resultatene." : "Finalene er ikke ferdige ennå. Du kan dele nå, men resultatene merkes som ikke ferdige.")
+      : "Alle kamper er spilt. Resultatlisten viser tabellen, uten kampresultatene.";
     return '<section class="avle__resultat" aria-labelledby="resultat-tittel">' +
       '<div class="avle__resultat-hode"><p class="stikktittel">Etter turneringen</p><h3 id="resultat-tittel">Publiser resultatlisten</h3>' +
-      '<p class="avle__hjelp">' + (ferdig ? "Alle finaler er spilt. Velg hvordan du vil dele resultatene."
-        : "Finalene er ikke ferdige ennå. Du kan dele nå, men resultatene merkes som ikke ferdige.") + "</p></div>" +
+      '<p class="avle__hjelp">' + hjelp + "</p></div>" +
       '<div class="avle__resultat-knapper">' +
       '<div class="avle__resultat-valg"><h4>Facebook</h4><div class="knapper">' +
       '<button class="knapp knapp--liten" type="button" data-handling="kopier-tekst">Kopier tekst</button>' +
@@ -504,7 +528,7 @@
       '<th scope="col"><abbr title="Poeng for og mot">Poeng</abbr></th><th scope="col"><abbr title="Poengdifferanse">+/–</abbr></th></tr></thead><tbody>';
     t.forEach(function (r, i) {
       var diff = r.for - r.mot;
-      var videre = i < S.videre && t.length > S.videre;
+      var videre = S.fase !== "ferdig" && i < S.videre && t.length > S.videre;
       html += "<tr" + (videre ? ' class="er-videre"' : "") + "><td>" + (i + 1) + '</td><td class="avle__venstre">' + esc(lagNavn(r.id)) +
         (videre ? ' <span class="sr">(videre til A-sluttspill)</span>' : "") + "</td><td>" + r.k + "</td><td><strong>" + r.v + "</strong></td><td>" + r.t +
         "</td><td>" + r.for + "–" + r.mot + "</td><td>" + (diff > 0 ? "+" : "") + diff + "</td></tr>";
@@ -547,12 +571,12 @@
   }
 
   function visTurnering() {
-    var iSluttspill = S.fase === "sluttspill";
+    var iSluttspill = S.fase === "sluttspill", erFerdig = S.fase === "ferdig";
     var alleFerdig = S.puljer.every(puljeFerdig);
     var spilt = S.puljer.reduce(function (s, p) { return s + p.kamper.filter(harRes).length; }, 0);
     var totalt = S.puljer.reduce(function (s, p) { return s + p.kamper.length; }, 0);
 
-    var html = '<div class="avle__topp"><div><p class="stikktittel">' + (iSluttspill ? "Sluttspill" : "Puljespill · " + spilt + " av " + totalt + " kamper ferdig") + "</p>" +
+    var html = '<div class="avle__topp"><div><p class="stikktittel">' + (iSluttspill ? "Sluttspill" : erFerdig ? "Ferdig · uten sluttspill" : "Puljespill · " + spilt + " av " + totalt + " kamper ferdig") + "</p>" +
       '<h2 class="avle__tittel">' + esc(S.navn) + "</h2></div>" +
       '<div class="avle__verktoy">' +
       '<button class="knapp knapp--liten knapp--omriss" type="button" data-handling="storskjerm">' + (storskjerm ? "Avslutt storskjerm" : "Storskjerm") + "</button>" +
@@ -578,11 +602,20 @@
           '<p><button class="knapp knapp--liten knapp--omriss" type="button" data-handling="tilbake">Tilbake til puljespillet</button> ' +
           '<span class="avle__hjelp">Resultatene i sluttspillet slettes da.</span></p></details>';
       }
+    } else if (erFerdig) {
+      html += '<div class="avle__puljer">' + S.puljer.map(function (p, i) { return visPulje(p, i, true); }).join("") + "</div>";
+      if (!storskjerm) {
+        html += visResultat();
+        html += '<p class="avle__neste"><button class="knapp knapp--liten knapp--omriss" type="button" data-handling="tilbake">Tilbake til puljespillet</button>' +
+          '<span class="avle__hjelp">Gjør det hvis du må rette et resultat eller vil spille sluttspill likevel.</span></p>';
+      }
     } else {
       html += '<div class="avle__puljer">' + S.puljer.map(function (p, i) { return visPulje(p, i, storskjerm); }).join("") + "</div>";
       if (!storskjerm) {
-        html += '<div class="avle__neste"><button class="knapp" type="button" data-handling="sluttspill"' + (alleFerdig ? "" : " disabled") + ">Start sluttspillet</button>" +
-          '<p class="avle__hjelp">' + (alleFerdig ? "Alle puljekamper er ferdige. Sluttspillet settes opp etter tabellene." : "Blir aktiv når alle puljekamper har resultat.") + "</p></div>";
+        var av = alleFerdig ? "" : " disabled";
+        html += '<div class="avle__neste"><div class="knapper"><button class="knapp" type="button" data-handling="sluttspill"' + av + ">Start sluttspillet</button>" +
+          '<button class="knapp knapp--omriss" type="button" data-handling="avslutt"' + av + ">Avslutt uten sluttspill</button></div>" +
+          '<p class="avle__hjelp">' + (alleFerdig ? "Alle puljekamper er ferdige. Start sluttspillet, eller avslutt og bruk tabellen som resultat." : "Blir aktiv når alle puljekamper har resultat.") + "</p></div>";
       }
     }
     rot.innerHTML = html;
@@ -690,8 +723,7 @@
       kopierTekst(window.DropsenResultat.lagTekst(lagResultat()));
     } else if (h === "last-bilde") {
       var r1 = lagResultat();
-      var ferdig = r1.sluttspill.length && r1.sluttspill.every(function (x) { return x.ferdig; });
-      lagBilde(r1, ferdig).toBlob(function (blob) {
+      lagBilde(r1, r1.ferdig).toBlob(function (blob) {
         if (blob) { lastNed(blob, filnavn(r1, "png")); meld("Resultatbildet er lastet ned. Last det opp på Facebook."); }
       }, "image/png");
     } else if (h === "last-fil") {
@@ -704,6 +736,10 @@
       if (d) d.open = true;
       window.print();
       setTimeout(function () { document.body.classList.remove("skriv-resultat"); }, 500);
+    } else if (h === "avslutt") {
+      S.fase = "ferdig"; S.sluttspill = null; lagre(); tegn();
+      var t2 = rot.querySelector("h2");
+      if (t2) { t2.setAttribute("tabindex", "-1"); t2.focus(); }
     } else if (h === "tilbake") {
       S.fase = "puljer"; S.sluttspill = null; lagre(); tegn();
     }

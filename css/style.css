@@ -412,6 +412,7 @@ p { margin: 0 0 var(--s2); }
 }
 .avle__kamp--fri .avle__fri { white-space: nowrap; }
 .avle__neste { margin-top: var(--s4); display: grid; gap: var(--s1); justify-items: start; }
+.avle__neste .knapper { gap: var(--s1); }
 .knapp:disabled, .knapp:disabled:hover { background: var(--linje); border-color: var(--linje); color: var(--tekst-dempet); cursor: not-allowed; transform: none; }
 
 .avle__sluttspill { display: grid; gap: var(--s3); }
@@ -486,6 +487,20 @@ body.storskjerm .avle__tre { grid-auto-columns: minmax(18em, 1fr); }
 .resultat__tabell th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tekst-dempet); }
 .resultat__tabell abbr { text-decoration: none; }
 .resultat__tabell .resultat__venstre { text-align: left; width: 100%; white-space: normal; }
+
+.resultat__puljeliste--hoved { margin-top: var(--s2); }
+.resultat__tabell--hoved { font-size: 1.05rem; }
+.resultat__tabell--hoved td { padding-block: .6rem; }
+.resultat__tabell tr.er-vinner td { background: var(--gul); font-weight: 700; }
+.resultat__nrcelle { white-space: nowrap; }
+@media (max-width: 34rem) {
+  .resultat__tabell--hoved { font-size: .95rem; }
+  .resultat__tabell th, .resultat__tabell td { padding-inline: .2rem; }
+  .resultat__tabell th:nth-child(5), .resultat__tabell td:nth-child(5) { font-size: .9em; }
+}
+.resultat__bilder { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: var(--s3); }
+.resultat__bilde { margin: 0; }
+.resultat__bilde img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-liten); }
 
 /* resultater.html */
 .resultater { display: grid; gap: var(--s4); margin-top: var(--s4); }
