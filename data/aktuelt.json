@@ -3,6 +3,13 @@
   "maks": 3,
   "saker": [
     {
+      "dato": "2026-12-28",
+      "tittel": "Skissene til Framtidens Dropsen er klare",
+      "tekst": "Se forslagene til minigolf, felles hage, kafé, Eventyrskogen og mer – og fortell oss hva du synes.",
+      "lenke": "framtidens-dropsen.html",
+      "lenketekst": "Se skissene"
+    },
+    {
       "dato": "2026-12-27",
       "tittel": "Amatørane vant romjulsturneringen",
       "tekst": "Fire lag spilte alle mot alle i petanque på Dropsen 27. desember. Amatørane vant med tre av tre seire.",
@@ -15,13 +22,6 @@
       "tekst": "Den lille skogen skal bli en eventyrskog for barnehager. Les eventyret om Draugen av Dropsen og se hvordan skogen kan bli.",
       "lenke": "eventyrskogen.html",
       "lenketekst": "Gå til Eventyrskogen"
-    },
-    {
-      "dato": "2026-11-28",
-      "tittel": "Skisser til parken er på vei",
-      "tekst": "Vi jobber med skisser til aktivitets- og mobilitetsparken. De legges ut her når de er klare.",
-      "lenke": "#planene",
-      "lenketekst": "Les om planene"
     },
     {
       "dato": "2026-10-03",
